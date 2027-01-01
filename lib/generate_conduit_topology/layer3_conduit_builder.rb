@@ -91,7 +91,9 @@ module ModelConductor
       node = find_orig_node(node_name)
       raise "Original node '#{node_name}' not found in layer3" if node.nil?
 
-      (node['flag'] || []).include?('firewall') ? :firewall : :router
+      # flags in node attribute, and in the top-level of the node (old form)
+      flags = (node.dig(L3_NODE_ATTR, 'flag') || []) | (node['flag'] || [])
+      flags.include?('firewall') ? :firewall : :router
     end
 
     # @return [Hash] { original_node_name => conduit_node_name }

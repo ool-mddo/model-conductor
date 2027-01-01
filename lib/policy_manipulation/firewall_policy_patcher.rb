@@ -48,6 +48,9 @@ module ModelConductor
     # @param [Hash] node_patch Patch data
     def apply_node_attrs(target_node, node_patch)
       node_patch[NODE_ATTR_KEY].each_key do |patch_attr_key|
+        # `flag` is not overwritten: it is merged by apply_node_flags
+        next if patch_attr_key == 'flag'
+
         if target_node[NODE_ATTR_KEY].key?(patch_attr_key)
           ModelConductor.logger.warn "Attr key overwrite:#{patch_attr_key}: #{target_node['node-id']}"
         end
@@ -58,8 +61,16 @@ module ModelConductor
     # @param [Hash] target_node Target node data
     # @param [Hash] node_patch Patch data
     def apply_node_flags(target_node, node_patch)
-      target_node['flag'] ||= []
-      target_node['flag'] |= node_patch['flag']
+      # Flags are merged into the position where the patch has them:
+      # node attribute (`l3-node-attributes.flag`) or, old form, top-level of the node
+      merge_flags(target_node[NODE_ATTR_KEY], node_patch[NODE_ATTR_KEY]['flag'])
+      merge_flags(target_node, node_patch['flag'])
+    end
+
+    # @param [Hash] target Data which has `flag` (node or node attribute)
+    # @param [Array<String>, nil] flags Flags to add
+    def merge_flags(target, flags)
+      target['flag'] = (target['flag'] || []) | flags if flags
     end
   end
 end
