@@ -61,16 +61,14 @@ module ModelConductor
     # @param [Hash] target_node Target node data
     # @param [Hash] node_patch Patch data
     def apply_node_flags(target_node, node_patch)
-      # Flags are merged into the position where the patch has them:
-      # node attribute (`l3-node-attributes.flag`) or, old form, top-level of the node
-      merge_flags(target_node[NODE_ATTR_KEY], node_patch[NODE_ATTR_KEY]['flag'])
-      merge_flags(target_node, node_patch['flag'])
-    end
+      flags = node_patch[NODE_ATTR_KEY]['flag']
+      if flags.nil?
+        # e.g. output of an old parser (`flag` in the top-level of the node): the node is not handled as a firewall
+        ModelConductor.logger.warn "No flag in node attribute of firewall patch: #{target_node['node-id']}"
+        return
+      end
 
-    # @param [Hash] target Data which has `flag` (node or node attribute)
-    # @param [Array<String>, nil] flags Flags to add
-    def merge_flags(target, flags)
-      target['flag'] = (target['flag'] || []) | flags if flags
+      target_node[NODE_ATTR_KEY]['flag'] = (target_node[NODE_ATTR_KEY]['flag'] || []) | flags
     end
   end
 end

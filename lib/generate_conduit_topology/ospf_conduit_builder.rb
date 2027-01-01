@@ -74,14 +74,12 @@ module ModelConductor
     def build_conduit_non_seg_node(conduit_name, orig_nodes)
       conduit_tps = orig_nodes.flat_map { |orig_node| build_conduit_non_seg_tps(orig_node, conduit_name) }
       representative = orig_nodes.first
-      node = {
+      {
         'node-id' => conduit_name,
         TP_KEY => conduit_tps,
         SUPPORTING_NODE_KEY => [{ 'network-ref' => 'layer3', 'node-ref' => conduit_name }],
         OSPF_NODE_ATTR => build_conduit_node_attr(representative, conduit_name)
       }
-      node['flag'] = representative['flag'].dup if representative['flag']
-      node
     end
 
     # A conduit node has one router-id in every area: the one of the group's representative original node.

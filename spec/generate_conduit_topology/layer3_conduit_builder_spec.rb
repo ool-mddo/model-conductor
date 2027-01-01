@@ -104,8 +104,8 @@ RSpec.describe ModelConductor::Layer3ConduitBuilder do
     end
 
     def fw_node(node_id)
-      { 'node-id' => node_id, 'flag' => ['firewall'],
-        node_attr_key => { 'node-type' => 'node', 'firewall' => { 'node' => node_id, 'pair' => pair } },
+      attrs = { 'node-type' => 'node', 'firewall' => { 'node' => node_id, 'pair' => pair }, 'flag' => ['firewall'] }
+      { 'node-id' => node_id, node_attr_key => attrs,
         tp_key => [tp('ge-0/0/1.0', description: 'to_old_a'), tp('ge-7/0/1.0', description: 'to_old_b'),
                    tp('ge-0/0/2.0', description: 'to_removed_c')] }
     end
@@ -168,25 +168,11 @@ RSpec.describe ModelConductor::Layer3ConduitBuilder do
       expect(description_of('fw2', 'ge-0/0/2.0')).to be_nil
     end
 
-    context 'when the firewall flag is in the node attribute' do
-      let(:fw_nodes_with_attr_flag) do
-        fw_nodes.map do |node|
-          next node unless node['flag']
+    it 'keeps the firewall nodes and their flag' do
+      fw = conduit_layer3['node'].find { |n| n['node-id'] == 'fw1' }
 
-          node.except('flag').merge(node_attr_key => node[node_attr_key].merge('flag' => node['flag']))
-        end
-      end
-      let(:fw_layer3) do
-        { 'network-id' => 'layer3', 'node' => fw_nodes_with_attr_flag, 'ietf-network-topology:link' => fw_links }
-      end
-
-      it 'keeps the firewall nodes and their flag' do
-        fw = conduit_layer3['node'].find { |n| n['node-id'] == 'fw1' }
-
-        expect(fw.dig(node_attr_key, 'flag')).to eq ['firewall']
-        expect(fw).not_to have_key('flag')
-        expect(description_of('c_r1', 'eth0')).to eq('to_fw1_ge-0/0/1.0')
-      end
+      expect(fw.dig(node_attr_key, 'flag')).to eq ['firewall']
+      expect(fw).not_to have_key('flag')
     end
   end
 

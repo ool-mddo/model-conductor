@@ -7,7 +7,6 @@
         "node": [
           {
             "node-id": "router1",
-            "flag": [],
             "mddo-topology:l3-node-attributes": {
               "node-type": "node",
               "prefix": [{ "prefix": "10.0.0.0/30" }, { "prefix": "192.168.1.0/24" }],
@@ -26,7 +25,6 @@
           },
           {
             "node-id": "router2",
-            "flag": [],
             "mddo-topology:l3-node-attributes": {
               "node-type": "node",
               "prefix": [{ "prefix": "192.168.2.0/24" }],
@@ -45,7 +43,6 @@
           },
           {
             "node-id": "Seg_10.0.0.0/30",
-            "flag": [],
             "mddo-topology:l3-node-attributes": {
               "node-type": "segment",
               "prefix": [],

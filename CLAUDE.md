@@ -84,7 +84,7 @@ layer3 TP の `fhrp` アトリビュートの canonical definition:
 FW ノードに関する JSON スキーマの canonical definition:
 **`playground/docs/firewall_node_attributes.md`**
 
-conduit topology 生成時の FW ノード識別は top-level `"flag": ["firewall"]` で行う
+conduit topology 生成時の FW ノード識別は `mddo-topology:l3-node-attributes` の `flag: ["firewall"]` で行う
 (`node.attribute.firewall` は全ノードで常に non-nil のため使用不可)。
 
 ### ConduitTopologyGenerator の土管化ロジック
@@ -98,7 +98,7 @@ conduit topology 生成時の FW ノード識別は top-level `"flag": ["firewal
 - `conduit_topology_generator.rb` — ConduitTopologyGenerator クラス。blueprint ネットワーク 1 つあたり 1 つの conduit topology を生成するオーケストレーター。
 
 **土管化ルール:**
-- Firewall ノード (top-level `flag` に `"firewall"` を含む): 全ての元ノードを個別に保持。TP 名・属性はそのまま
+- Firewall ノード (l3 ノードアトリビュートの `flag` に `"firewall"` を含む): 全ての元ノードを個別に保持。TP 名・属性はそのまま
 - Router ノード (blueprint でグループ化): 代表ノード 1 つに集約。外部接続 TP のみ eth1, eth2, ... に rename
   - 例外: 元ノード 1 つだけのグループ (endpoint (host) など) は集約しないので、TP 名を rename せず元の名前のまま保持
     し、layer3 ノードの `node-type` も元ノードのもの (`endpoint` など) を引き継ぐ (`RouterNodeAttrMerger#resolve_node_type`。

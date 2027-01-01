@@ -22,10 +22,19 @@ RSpec.describe ModelConductor::FirewallPolicyPatcher do
     expect(patched).not_to have_key('flag')
   end
 
-  it 'merges top-level flags of the old form into the top-level' do
+  context 'when the target node has no flag' do
+    let(:node) { { 'node-id' => 'fw1', attr_key => { 'node-type' => 'node' } } }
+
+    it 'adds flags of the patch' do
+      expect(patch(attr_key => { 'flag' => ['firewall'] })[attr_key]['flag']).to eq ['firewall']
+    end
+  end
+
+  it 'warns a patch which has no flag in the node attribute' do
+    allow(ModelConductor.logger).to receive(:warn)
     patched = patch(attr_key => { 'firewall' => {} }, 'flag' => ['firewall'])
 
-    expect(patched['flag']).to eq ['firewall']
+    expect(ModelConductor.logger).to have_received(:warn).with(/No flag in node attribute.*fw1/)
     expect(patched[attr_key]['flag']).to eq ['region=a']
   end
 end

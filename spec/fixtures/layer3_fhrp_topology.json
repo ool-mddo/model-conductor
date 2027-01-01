@@ -9,7 +9,6 @@
         "node": [
           {
             "node-id": "cr1",
-            "flag": [],
             "mddo-topology:l3-node-attributes": {
               "node-type": "node",
               "prefix": [
@@ -71,7 +70,6 @@
           },
           {
             "node-id": "cr2",
-            "flag": [],
             "mddo-topology:l3-node-attributes": {
               "node-type": "node",
               "prefix": [
@@ -121,7 +119,6 @@
           },
           {
             "node-id": "cr3",
-            "flag": [],
             "mddo-topology:l3-node-attributes": {
               "node-type": "node",
               "prefix": [
@@ -171,9 +168,6 @@
           },
           {
             "node-id": "fw1",
-            "flag": [
-              "firewall"
-            ],
             "mddo-topology:l3-node-attributes": {
               "node-type": "node",
               "prefix": [
@@ -182,7 +176,7 @@
                 }
               ],
               "static-route": [],
-              "flag": []
+              "flag": ["firewall"]
             },
             "ietf-network-topology:termination-point": [
               {
@@ -238,7 +232,6 @@
           },
           {
             "node-id": "Seg_10.0.0.0/30",
-            "flag": [],
             "mddo-topology:l3-node-attributes": {
               "node-type": "segment",
               "prefix": [
@@ -260,7 +253,6 @@
           },
           {
             "node-id": "Seg_10.0.1.0/30",
-            "flag": [],
             "mddo-topology:l3-node-attributes": {
               "node-type": "segment",
               "prefix": [
@@ -282,7 +274,6 @@
           },
           {
             "node-id": "Seg_10.0.2.0/30",
-            "flag": [],
             "mddo-topology:l3-node-attributes": {
               "node-type": "segment",
               "prefix": [
